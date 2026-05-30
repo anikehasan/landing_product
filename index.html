@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELEVATE YOUR LIFESTYLE - Premium Products</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts for modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="logo.png" alt="Company Logo">
+            </div>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#trust">About Us</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="hero-content">
+                <h1 class="headline">ELEVATE YOUR LIFESTYLE</h1>
+                <p class="subheadline">Unleash Your Potential with Exclusive, Curated Collections.</p>
+                <button class="btn btn-primary" onclick="scrollToProducts()">Order Now</button>
+                <div class="trust-badges">
+                    <div class="badge"><i class="fas fa-shield-alt"></i> Secure Payment</div>
+                    <div class="badge"><i class="fas fa-shipping-fast"></i> Free Shipping</div>
+                    <div class="badge"><i class="fas fa-star"></i> Quality Guaranteed</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section id="products" class="products-section container">
+            <h2 class="section-title">Discover Our Collections</h2>
+            <div class="product-grid" id="productGrid">
+                <!-- Products will be dynamically loaded here by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Product Details Modal -->
+        <div id="productDetailsModal" class="modal">
+            <div class="modal-content">
+                <span class="close-button">&times;</span>
+                <div class="modal-body">
+                    <img src="" alt="Product Image" class="modal-product-image">
+                    <h3 class="modal-product-name"></h3>
+                    <p class="modal-product-full-description"></p>
+                    <div class="modal-product-benefits">
+                        <h4>Benefits:</h4>
+                        <ul>
+                            <!-- Benefits will be loaded here -->
+                        </ul>
+                    </div>
+                    <p class="modal-product-price"></p>
+                    <button class="btn btn-primary order-modal-btn">Order Now</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order Form Modal -->
+        <div id="orderFormModal" class="modal">
+            <div class="modal-content">
+                <span class="close-button">&times;</span>
+                <div class="modal-body">
+                    <h3 class="modal-title">Place Your Order</h3>
+                    <form id="orderForm">
+                        <input type="hidden" id="orderProductName" name="productName">
+
+                        <label for="customerName">Name:</label>
+                        <input type="text" id="customerName" name="customerName" required>
+
+                        <label for="customerPhone">Phone:</label>
+                        <input type="tel" id="customerPhone" name="customerPhone" required>
+
+                        <label for="customerAddress">Address:</label>
+                        <textarea id="customerAddress" name="customerAddress" rows="3" required></textarea>
+
+                        <label for="productQuantity">Quantity:</label>
+                        <input type="number" id="productQuantity" name="quantity" value="1" min="1" required>
+
+                        <label for="orderNotes">Notes (Optional):</label>
+                        <textarea id="orderNotes" name="notes" rows="2"></textarea>
+
+                        <button type="submit" class="btn btn-primary">Submit Order</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alternative Contact Options -->
+        <section class="contact-options">
+            <div class="container">
+                <a href="https://m.me/YourFacebookPageID" target="_blank" class="contact-btn facebook"><i class="fab fa-facebook-messenger"></i> Messenger</a>
+                <a href="https://wa.me/YOURPHONENUMBER" target="_blank" class="contact-btn whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                <a href="tel:YOURPHONENUMBER" class="contact-btn call"><i class="fas fa-phone"></i> Call Now</a>
+            </div>
+        </section>
+
+        <!-- Trust Section -->
+        <section id="trust" class="trust-section">
+            <div class="container">
+                <h2 class="section-title">What Our Customers Say</h2>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <p>"Absolutely love these products! My skin has never felt better."</p>
+                        <h4>- Jane Doe</h4>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>"Fast shipping and incredible quality. Highly recommend!"</p>
+                        <h4>- John Smith</h4>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>"My confidence has soared thanks to these curated collections."</p>
+                        <h4>- Emily White</h4>
+                    </div>
+                </div>
+                <div class="product-benefits">
+                    <h3 class="section-title">Key Benefits of Our Products:</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Premium Ingredients for Superior Results</li>
+                        <li><i class="fas fa-check-circle"></i> Ethically Sourced and Cruelty-Free</li>
+                        <li><i class="fas fa-check-circle"></i> Designed for All Skin Types and Tones</li>
+                        <li><i class="fas fa-check-circle"></i> Visible Improvements within Weeks</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="faq-section container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="faq-accordion">
+                <div class="accordion-item">
+                    <button class="accordion-header">What are your shipping options?</button>
+                    <div class="accordion-content">
+                        <p>We offer standard and expedited shipping options. Standard shipping usually takes 3-5 business days.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">Do you offer international shipping?</button>
+                    <div class="accordion-content">
+                        <p>Yes, we ship to most international destinations. Shipping fees and times vary by country.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">What is your return policy?</button>
+                    <div class="accordion-content">
+                        <p>We accept returns within 30 days of purchase, provided the product is unused and in its original packaging.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-links">
+                <a href="https://facebook.com/YourFacebookPage" target="_blank"><i class="fab fa-facebook-f"></i> Facebook</a>
+                <a href="https://wa.me/YOURPHONENUMBER" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                <span>Email: contact@yourcompany.com</span>
+                <span>Phone: +1 (123) 456-7890</span>
+            </div>
+            <p>&copy; 2023 ELEVATE YOUR LIFESTYLE. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
